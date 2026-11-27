@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="WAVEFIX is a free chronograph watch face for Wear OS, made for WRISTFIX: working chronograph, date, moon phase and your boat's speed, depth or wind at 9 o'clock.">
+<meta property="og:title" content="WAVEFIX · Free chronograph watch face for WRISTFIX">
+<meta property="og:description" content="A free chronograph watch face for Wear OS, made to show your WRISTFIX data.">
+<meta property="og:image" content="https://rdrp-studio.github.io/wristfix-web/img/wavefix/og.jpg">
+<meta property="og:url" content="https://rdrp-studio.github.io/wristfix-web/wavefix.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://rdrp-studio.github.io/wristfix-web/wavefix.html">
+<link rel="icon" type="image/png" href="img/wavefix/wavefix_icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<title>WAVEFIX · Free chronograph watch face for WRISTFIX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  /* Noche en el mar, como el resto de webs de RDRP Studio. Acentos: cian de las conexiones WiFi del hero y naranja de la correa del reloj. */
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --night:#071a2c;
+    --deep:#0b2238;
+    --panel:#112b46;
+    --line:rgba(214,226,244,0.11);
+    --paper:#eef3fa;
+    --mute:#a6b6cc;
+    --dim:#71839f;
+    --cyan:#5adcff;
+    --orange:#ff7a1a;
+    --red:#ff5252;
+    --f-display:'Archivo','Arial Narrow',Arial,sans-serif;
+    --f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+  }
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--night);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:var(--f-display);font-stretch:85%;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+  h2{font-size:clamp(28px,4vw,42px)}
+  h3{font-size:19px;font-weight:700;font-stretch:90%}
+  p{margin:0}
+  a{color:var(--cyan)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+  img{max-width:100%;height:auto;display:block}
+  .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .band{padding-block:88px}
+  .band.alt{background:var(--deep);border-block:1px solid var(--line)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+  .lead{font-size:17px;color:var(--mute);max-width:64ch;margin-top:14px}
+  .head{margin-bottom:44px;max-width:740px}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:30;background:rgba(7,26,44,0.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--paper)}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  .brand span{font-family:var(--f-display);font-weight:900;font-stretch:80%;font-size:23px;letter-spacing:0.03em}
+  .links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .links a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
+  .links a:hover{color:var(--paper)}
+  .links .cta{color:var(--night);background:var(--orange);padding:8px 16px;border-radius:100px;font-weight:700}
+  .links .cta:hover{color:var(--night);background:#ff9447}
+  @media (max-width:860px){.links a:not(.cta){display:none}}
+
+  /* HERO */
+  .hero{background:radial-gradient(ellipse 900px 520px at 85% 0%,rgba(90,220,255,0.10),transparent 60%),var(--night);border-bottom:1px solid var(--line)}
+  .hero-text{padding-block:64px 36px;display:flex;flex-direction:column;gap:20px;max-width:820px}
+  .hero h1{font-size:clamp(38px,6vw,68px);font-stretch:80%}
+  .hero h1 em{font-style:normal;color:var(--cyan)}
+  .hero-text>p{font-size:18px;color:var(--mute);max-width:62ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-family:var(--f-mono);font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:rgba(7,26,44,0.6)}
+  .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn.primary{background:var(--orange);color:var(--night)}
+  .btn.primary:hover{background:#ff9447}
+  .btn.ghost{border:1px solid var(--line);color:var(--paper)}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .btn small{font-weight:500;opacity:0.8}
+  /* Insignia oficial de Google Play: sin modificar, solo escalada (tiene su propio margen transparente) */
+  .play{display:inline-block;line-height:0}
+  .play img{height:80px;width:auto;margin:-12px}
+  .hero-photo{padding-bottom:56px}
+  .hero-photo img{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,0.55)}
+
+  /* HOW IT WORKS */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+  .step .n{font-family:var(--f-mono);color:var(--cyan);font-size:13px;font-weight:600}
+  .step h3{margin:8px 0 8px}
+  .step p{color:var(--mute);font-size:15px}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:18px;border-top:2px dashed var(--cyan);opacity:0.7}
+  @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.step:nth-child(2)::after{display:none}}
+  @media (max-width:560px){.flow{grid-template-columns:1fr}.step::after{display:none}}
+
+  /* FEATURES */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+  .card.big{grid-column:span 2}
+  @media (max-width:600px){.card.big{grid-column:auto}}
+  .watch{width:170px;aspect-ratio:1;border-radius:50%;margin:4px auto 6px;padding:7px;background:linear-gradient(145deg,#4a5058,#1d2126);box-shadow:0 0 0 2px #2b3036,0 14px 30px rgba(0,0,0,0.5),0 0 34px rgba(90,220,255,0.12)}
+  .watch img{width:100%;border-radius:50%}
+  .pair{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .card p{color:var(--mute);font-size:15px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange)}
+
+  /* SAFETY */
+  .safety{display:flex;gap:22px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,82,82,0.12),rgba(255,82,82,0.03));border:1px solid rgba(255,82,82,0.35);border-radius:18px;padding:26px}
+  .safety .big{font-family:var(--f-display);font-size:34px;font-weight:900;color:var(--red);line-height:1}
+  .safety ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}
+  .safety li{margin-bottom:6px}
+
+  /* PHONE */
+  .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
+  .phones figure{margin:0;text-align:center}
+  .phones img{max-width:240px;width:100%;margin:0 auto}
+  .phones figcaption{margin-top:14px;font-size:15px;color:var(--mute)}
+  .phones figcaption b{display:block;color:var(--paper);font-size:16px;margin-bottom:4px}
+  @media (max-width:980px){.phones{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.phones{grid-template-columns:1fr}}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.06em}
+  td:first-child{font-weight:700;white-space:nowrap}
+  td{color:var(--mute)}
+  td:first-child{color:var(--paper)}
+  .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+  @media (max-width:900px){.two{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .box ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+  .box li{margin-bottom:6px}
+
+  /* DEMO + MANUAL */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:820px){.split{grid-template-columns:1fr}}
+  .split .box h3{margin-bottom:8px}
+  .split .box p{color:var(--mute)}
+  .split .btn{margin-top:18px}
+
+  /* FAQ */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--cyan);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--mute);margin-top:10px}
+
+  /* DOWNLOAD + FOOTER */
+  .download{text-align:center}
+  .download h2{margin-bottom:12px}
+  .download .lead{margin:0 auto 26px}
+  .download .actions{justify-content:center}
+  footer{padding-block:36px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--mute)}
+
+  /* WAVEFIX */
+  .wf-hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;padding-block:56px 64px}
+  @media (max-width:900px){.wf-hero{grid-template-columns:1fr}}
+  .wf-hero .hero-text{padding:0}
+  .dial{width:100%;max-width:460px;margin:0 auto;aspect-ratio:1;border-radius:50%;padding:14px;background:linear-gradient(145deg,#5a6068,#1d2126);box-shadow:0 0 0 3px #2b3036,0 30px 70px rgba(0,0,0,0.55),0 0 60px rgba(90,220,255,0.12)}
+  .dial img{width:100%;border-radius:50%}
+  .chips .free{display:inline-block;border:0;font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--night);background:var(--cyan);padding:5px 11px;border-radius:6px}
+  .apps{display:flex;gap:14px;flex-wrap:wrap}
+  .app{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .app img{width:44px;height:44px;border-radius:10px}
+  .app b{display:block}
+  .app span{font-size:13px;color:var(--mute)}
+  .zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .zone{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .zone .pos{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--orange);letter-spacing:0.06em;text-transform:uppercase}
+  .zone h3{margin:6px 0 8px}
+  .zone p{color:var(--mute);font-size:15px}
+  .steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;position:relative;color:var(--mute)}
+  .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:18px;top:15px;font-family:var(--f-mono);font-weight:600;color:var(--cyan)}
+  .steps li b{color:var(--paper)}
+  .data{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .data span{font-family:var(--f-mono);font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}
+  .note{margin-top:16px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><span>WRISTFIX</span></a>
+    <div class="links">
+      <a href="#dial">The dial</a>
+      <a href="#chrono">Chronograph</a>
+      <a href="#wristfix">Boat data</a>
+      <a href="#install">Install</a>
+      <a class="cta" href="./">WRISTFIX</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap wf-hero">
+    <div class="hero-text">
+      <p class="eyebrow">WAVEFIX · Watch face</p>
+      <h1>A classic chronograph, <em>made for WRISTFIX.</em></h1>
+      <p>WAVEFIX is a free Wear OS watch face with an engraved wave dial, raised numerals and blue leaf hands. It has a working chronograph, the date, the moon phase and, at 9 o'clock, your boat's speed, depth or wind from WRISTFIX.</p>
+      <div class="chips"><span class="free">FREE</span><span>Wear OS 6+</span><span>Chronograph</span><span>Moon phase</span><span>Always-on</span></div>
+      <div class="apps">
+        <div class="app"><img src="img/wavefix/wavefix_icon.png" alt=""><div><b>WAVEFIX</b><span>The watch face</span></div></div>
+        <div class="app"><img src="img/wavefix/crono_icon.png" alt=""><div><b>RDRP Crono</b><span>Runs the chronograph · free</span></div></div>
+      </div>
+      <p class="note">Coming soon to Google Play.</p>
+    </div>
+    <div class="dial"><img src="img/wavefix/dial.webp" width="900" height="900" alt="The WAVEFIX dial: white wave-engraved face with blue numerals, three sunken subdials and blue leaf hands"></div>
+  </div>
+</header>
+
+<section class="band" id="dial">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The dial</p>
+      <h2>Everything has its place.</h2>
+      <p class="lead">Every hand does a real job. The subdials are sunk into the dial with a bevel, as on a mechanical chronograph.</p>
+    </div>
+    <div class="zones">
+      <div class="zone"><p class="pos">Centre</p><h3>Hours, minutes and seconds</h3><p>Blue cylindrical hands, plus a long central seconds hand that sweeps smoothly. When the chronograph is reset, it shows the seconds of the time.</p></div>
+      <div class="zone"><p class="pos">12 o'clock</p><h3>30-minute counter</h3><p>Counts the chronograph minutes. Inside it, two windows show the day of the week and the month, in your watch's language.</p></div>
+      <div class="zone"><p class="pos">6 o'clock</p><h3>12-hour counter and moon</h3><p>Counts the chronograph hours. Above it, the real moon phase: the moon rises over the waves.</p></div>
+      <div class="zone"><p class="pos">9 o'clock</p><h3>Your boat's data</h3><p>A scale and a hand for the value you choose from WRISTFIX, with its reading and unit. Tap it to open WRISTFIX.</p></div>
+      <div class="zone"><p class="pos">Outer ring</p><h3>Date hand</h3><p>The red-tipped hand points to the day of the month on the blue 1–31 scale.</p></div>
+      <div class="zone"><p class="pos">Screen off</p><h3>Always-on mode</h3><p>A simple dark version with the hour and minute hands, to save battery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="chrono">
+  <div class="wrap two">
+    <div>
+      <div class="head" style="margin-bottom:24px">
+        <p class="eyebrow">Chronograph</p>
+        <h2>Two taps, like the pushers of a real chronograph.</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Tap the top subdial</b> to start the chronograph. Tap it again to stop it, and again to carry on.</li>
+        <li><b>Tap the bottom subdial</b>, with the chronograph stopped, to reset it to zero.</li>
+        <li>It keeps counting with the screen off or while you use other apps.</li>
+      </ol>
+      <p class="note">The chronograph is run by the free RDRP Crono app, which WAVEFIX needs. The hands move without the app open, so it uses no extra battery.</p>
+    </div>
+    <div class="pair">
+      <div class="watch" style="width:220px"><img src="img/wavefix/face_running.webp" alt="WAVEFIX with the chronograph running" loading="lazy"></div>
+      <div class="watch" style="width:220px"><img src="img/wavefix/face_time.webp" alt="WAVEFIX showing the time with the chronograph reset" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="wristfix">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Boat data</p>
+      <h2>Your boat at 9 o'clock.</h2>
+      <p class="lead">With WRISTFIX installed, the 9 o'clock subdial shows one value from your boat, live. Speed, depth and wind get a hand and a scale; the other values are shown as text. Choose it in the watch face settings:</p>
+      <div class="data"><span>SOG</span><span>STW</span><span>Depth</span><span>True wind</span><span>Apparent wind</span><span>COG</span><span>Heading</span><span>Water temperature</span></div>
+      <p class="note">Long-press the watch face, tap <b>Customize</b>, select the 9 o'clock subdial and pick a WRISTFIX value. Without WRISTFIX, the subdial works with any other complication that shows a value or a short text.</p>
+      <div class="actions" style="margin-top:22px"><a class="btn primary" href="./">Discover WRISTFIX</a></div>
+    </div>
+    <div class="box">
+      <h3>Units follow WRISTFIX</h3>
+      <ul>
+        <li>Speed in knots, km/h or mph.</li>
+        <li>Depth in metres, feet or fathoms.</li>
+        <li>The scale adapts to the unit: 0–10 kn for speed, 0–50 m for depth, 0–40 kn for wind.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="wrap two">
+    <div>
+      <div class="head" style="margin-bottom:24px">
+        <p class="eyebrow">Install</p>
+        <h2>Two free apps, in this order.</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Install RDRP Crono</b> from Google Play on your watch. It adds the chronograph complications "Crono · minutes" and "Crono · hours".</li>
+        <li><b>Install WAVEFIX</b> and set it as your watch face. The chronograph subdials connect to RDRP Crono by themselves.</li>
+        <li><b>Optional:</b> install WRISTFIX to show your boat's data at 9 o'clock.</li>
+      </ol>
+      <p class="note">Installed WAVEFIX first? A notice on the dial reminds you to install RDRP Crono. Once it is installed, long-press the watch face, tap <b>Customize</b> and choose RDRP Crono for the top and bottom subdials.</p>
+    </div>
+    <div class="pair">
+      <div class="watch" style="width:260px"><img src="img/wavefix/crono_complications.webp" alt="The complication list with the RDRP Crono complications" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">FAQ</p><h2>Good to know.</h2></div>
+    <details><summary>Is it really free?</summary><p>Yes. WAVEFIX and RDRP Crono are free, with no ads and no in-app purchases. WAVEFIX was made to go with WRISTFIX, which is a paid app.</p></details>
+    <details><summary>Which watches does it work on?</summary><p>Watches with Wear OS 6 or later, such as recent Samsung Galaxy Watch and Google Pixel Watch models.</p></details>
+    <details><summary>Do I need WRISTFIX?</summary><p>No. Without WRISTFIX the watch face and the chronograph work normally, and the 9 o'clock subdial can show another complication or stay empty.</p></details>
+    <details><summary>Why are there two apps?</summary><p>A Wear OS watch face cannot run code of its own. RDRP Crono keeps the chronograph's time and sends it to the dial.</p></details>
+    <details><summary>What data do they collect?</summary><p>None. Read the <a href="wavefix-privacy.html">privacy policy</a>.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RDRP Studio · WAVEFIX and RDRP Crono</span>
+    <span><a href="./">WRISTFIX</a> · <a href="wavefix-privacy.html">Privacy</a> · <a href="mailto:delrosalr@gmail.com">delrosalr@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
