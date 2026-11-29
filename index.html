@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="WRISTFIX shows your boat's instruments on your Wear OS watch: depth, wind, plotter with AIS, anchor alarm, autopilot control, engine, tanks and batteries. Works with NMEA 2000, NMEA 0183 and SignalK over WiFi.">
+<meta name="description" content="WRISTFIX shows your boat's instruments on your Wear OS watch or Apple Watch: depth, wind, plotter with AIS, anchor alarm, autopilot control, engine, tanks and batteries. Works with NMEA 2000, NMEA 0183 and SignalK over WiFi.">
 <meta property="og:title" content="WRISTFIX · Your boat's instruments on your wrist">
-<meta property="og:description" content="Depth, wind, AIS, anchor alarm, autopilot and engine on your Wear OS watch.">
+<meta property="og:description" content="Depth, wind, AIS, anchor alarm, autopilot and engine on your Wear OS watch or Apple Watch.">
 <meta property="og:image" content="https://www.rdrp-studio.com/wristfix-web/img/og.jpg">
 <meta property="og:url" content="https://www.rdrp-studio.com/wristfix-web/">
 <meta property="og:type" content="website">
@@ -84,6 +84,11 @@
   /* Insignia oficial de Google Play: sin modificar, solo escalada (tiene su propio margen transparente) */
   .play{display:inline-block;line-height:0}
   .play img{height:80px;width:auto;margin:-12px}
+  .appstore{display:inline-flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:0 18px 0 12px;border-radius:9px;background:#000;border:1px solid #A6A6A6;color:#fff;font-family:system-ui,-apple-system,sans-serif}
+  .appstore img{width:30px;height:30px;border-radius:6px}
+  .appstore span{display:flex;flex-direction:column;line-height:1.1}
+  .appstore small{font-size:11px;opacity:.85}
+  .appstore b{font-size:20px;font-weight:600}
   .hero-photo{padding-bottom:56px}
   .hero-photo img{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,0.55)}
 
@@ -183,10 +188,11 @@
   <div class="wrap">
     <div class="hero-text">
       <h1>Your boat's instruments, <em>on your wrist.</em></h1>
-      <p>WRISTFIX brings depth, wind, AIS traffic, your anchor watch, autopilot and engine to your Wear OS watch, live from your boat's network. Keep your eyes on the water and your hands on the helm.</p>
-      <div class="chips"><span>NMEA 2000</span><span>NMEA 0183</span><span>SignalK</span><span>Wear OS</span><span>Works offline</span></div>
+      <p>WRISTFIX brings depth, wind, AIS traffic, your anchor watch, autopilot and engine to your Wear OS watch or Apple Watch, live from your boat's network. Keep your eyes on the water and your hands on the helm.</p>
+      <div class="chips"><span>NMEA 2000</span><span>NMEA 0183</span><span>SignalK</span><span>Wear OS</span><span>Apple Watch</span><span>Works offline</span></div>
       <div class="actions">
         <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.wristfix"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <span class="appstore"><img src="img/appstore.png" alt="" width="30" height="30"><span><small>Coming soon to the</small><b>App Store</b></span></span>
         <a class="btn ghost" href="#demo">Try the demo mode</a>
       </div>
     </div>
@@ -348,8 +354,8 @@
       <div class="box">
         <h3>You need</h3>
         <ul>
-          <li>An Android phone, Android 8.0 or later</li>
-          <li>A Wear OS watch, Wear OS 3 or later: Samsung Galaxy Watch 4 and newer, Galaxy Watch Ultra, Google Pixel Watch…</li>
+          <li><b>Android:</b> an Android phone (Android 8.0 or later) with a Wear OS watch (Wear OS 3 or later): Samsung Galaxy Watch 4 and newer, Galaxy Watch Ultra, Google Pixel Watch…</li>
+          <li><b>iPhone:</b> an iPhone paired with an Apple Watch</li>
           <li>A WiFi gateway or SignalK server on board</li>
         </ul>
         <h3 style="margin-top:18px">Internet</h3>
@@ -395,10 +401,10 @@
 <section class="band" id="faq">
   <div class="wrap">
     <div class="head"><p class="eyebrow">FAQ</p><h2>Questions sailors ask.</h2></div>
-    <details><summary>Does it work with an iPhone or an Apple Watch?</summary><p>No. WRISTFIX needs an Android phone and a Wear OS watch paired with it.</p></details>
+    <details><summary>Does it work with an iPhone and an Apple Watch?</summary><p>Yes. WRISTFIX works on an iPhone with an Apple Watch, and on an Android phone with a Wear OS watch. The phone and the watch must be paired with each other.</p></details>
     <details><summary>Does the watch work without the phone?</summary><p>No. The phone connects to the boat and sends the data to the watch, so it must stay on board within Bluetooth range.</p></details>
     <details><summary>Do I need to change anything on my boat?</summary><p>Only if you have no WiFi gateway. Any of the gateways in the compatibility table, or a SignalK server, is enough.</p></details>
-    <details><summary>Will I lose internet on my phone?</summary><p>No. If the gateway's WiFi has no internet, Android keeps using mobile data for everything else, and WRISTFIX downloads charts over it. With a router on board, the phone has internet over WiFi.</p></details>
+    <details><summary>Will I lose internet on my phone?</summary><p>No. If the gateway's WiFi has no internet, your phone keeps using mobile data for everything else, and WRISTFIX downloads charts over it. With a router on board, the phone has internet over WiFi.</p></details>
     <details><summary>Can it steer my boat?</summary><p>Only if you enable autopilot control and confirm the warning. It sends the same commands as your pilot's own control head. The man overboard function never sends commands to the autopilot.</p></details>
     <details><summary>Is the chart suitable for navigation?</summary><p>No. The watch chart is drawn from OpenStreetMap, OpenFreeMap and OpenSeaMap data to help you see where you are. It is not an official nautical chart.</p></details>
     <details><summary>What data does WRISTFIX collect?</summary><p>None. Your boat's data stays on your phone and watch. Read the <a href="privacy.html">privacy policy</a>.</p></details>
@@ -407,10 +413,11 @@
 
 <section class="band alt download" id="download">
   <div class="wrap">
-    <h2>Coming soon to Google Play</h2>
-    <p class="lead">WRISTFIX is in final testing. One app for your phone and your Wear OS watch.</p>
+    <h2>Coming soon to Google Play and the App Store</h2>
+    <p class="lead">WRISTFIX is in final testing. One app for your phone and your watch: Android with Wear OS, or iPhone with Apple Watch.</p>
     <div class="actions">
       <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.wristfix"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+        <span class="appstore"><img src="img/appstore.png" alt="" width="30" height="30"><span><small>Coming soon to the</small><b>App Store</b></span></span>
       <a class="btn ghost" href="https://www.rdrp-studio.com/?app=wristfix#contacto">Tell me when it's ready</a>
     </div>
   </div>
